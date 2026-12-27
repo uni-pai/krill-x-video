@@ -1,5 +1,11 @@
 # X 视频 0.2.0 · Krill 来源插件
 
+## 从 GitHub 安装
+
+仓库发布后，在 Krill 添加插件页面粘贴以下更新地址，核对权限后确认安装。当前版本未签名。
+
+`https://raw.githubusercontent.com/uni-pai/krill-x-video/main/update.json`
+
 ## 使用
 
 在来源页添加 X 视频。升级时确认新增的登录凭证读取权限与 api.x.com 主机。使用时间线需要 X 开发者应用和可用的 API 额度，读取可能产生费用。按 [X OAuth 2.0 授权流程](https://docs.x.com/fundamentals/authentication/oauth-2-0/authorization-code) 获取具有 tweet.read 和 users.read 权限的用户访问令牌。在来源登录页填写 access_token。应用级 Bearer Token 无法读取个人关注流。令牌过期需手动更新。请勿提交密码、Cookie 或应用密钥。
@@ -14,4 +20,3 @@
 
 `npm ci`、`npm run check` 和 `npm run dev`。Linux 首次运行需要 C 编译器。Krill 设置 → 诊断 → 插件调试模式，使用终端显示的二维码或链接添加。调试模式 24 小时后自动关闭。
 
-仓库为私有，Krill 无法匿名获取更新清单。安装包位于仓库根目录，当前版本未签名。
