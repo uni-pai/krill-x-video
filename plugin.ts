@@ -60,8 +60,22 @@ async function lookup(k: Krill, input: string) {
   return { entries };
 }
 
+// 首次从表单读入授权助手生成的 JSON，续期后由 Krill 分项保存。
+function session(k: Krill): Record<string, string> {
+  const saved = k.credentials.get();
+  const input = saved?.token?.trim() ?? "";
+  if (!input.startsWith("{")) return { ...saved, token: input.replace(/^Bearer +/i, "") };
+  try {
+    const {access_token, refresh_token, client_id} = object(JSON.parse(input));
+    if ([access_token, refresh_token, client_id].every(v => typeof v === "string" && /^\S+$/.test(v))) {
+      return { token: String(access_token), refresh: String(refresh_token), client: String(client_id) };
+    }
+  } catch { /* 提示中不显示凭证 */ }
+  throw k.error("loginRequired", "登录信息不完整，请重新复制授权助手的输出");
+}
+
 async function api(k: Krill, path: string) {
-  const token = k.credentials.get()?.token?.trim().replace(/^Bearer +/i, "");
+  const { token } = session(k);
   if (!token || /\s/.test(token)) throw k.error("loginRequired", "请填写 X 用户访问令牌");
   const response = await k.http.request({
     url: "https://api.x.com/2/" + path,
@@ -84,8 +98,32 @@ async function me(k: Krill) {
 
 export const login = {
   methods() {
-    return [{ kind: "fields", title: "X 用户授权", note: "需 OAuth 2.0 用户令牌，含 tweet.read 和 users.read。X API 可能收费。",
-      fields: [{ name: "token", title: "用户访问令牌", secret: true }] }];
+    return [{ kind: "fields", title: "X 用户授权", note: "粘贴本机授权助手生成的登录信息即可自动续期。只填访问令牌不能续期。X API 可能收费。",
+      fields: [{ name: "token", title: "登录信息或用户访问令牌", secret: true }] }];
+  },
+  // 首次 401 时由 Krill 调用 renew，并重试原请求。之后按 expiresAt 提前续期。
+  async renew(k) {
+    const {client, refresh} = session(k);
+    if (!client || !refresh) return;
+    const response = await k.http.request({
+      url: "https://api.x.com/2/oauth2/token", method: "POST", redirect: "manual",
+      headers: {"Content-Type": "application/x-www-form-urlencoded"},
+      body: "grant_type=refresh_token&client_id=" + encodeURIComponent(client)
+        + "&refresh_token=" + encodeURIComponent(refresh)
+    });
+    if ([400,401,403].includes(response.status)) throw k.error("loginRequired", "X 续期授权已失效，请重新授权");
+    if (response.status !== 200) throw k.error("retryable", "X 暂时无法续期，请稍后重试");
+    let result;
+    try { result = object(JSON.parse(new TextDecoder().decode(response.body))); }
+    catch { throw k.error("retryable", "X 续期响应异常"); }
+    const {access_token: token, refresh_token: rotated, expires_in: lifetime} = result;
+    if (typeof token !== "string" || !/^\S+$/.test(token) ||
+        (rotated !== undefined && (typeof rotated !== "string" || !/^\S+$/.test(rotated)))) {
+      throw k.error("retryable", "X 续期响应缺少有效令牌");
+    }
+    const expiresAt = typeof lifetime === "number" && lifetime > 0
+      ? Math.floor(Date.now()/1000 + lifetime) : undefined;
+    k.credentials.set({ token, refresh: rotated ?? refresh, client }, {expiresAt});
   },
   async account(k) {
     if (!k.credentials.get()?.token) return null;

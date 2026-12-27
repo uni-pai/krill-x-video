@@ -1,0 +1,29 @@
+{
+  "slot": "login",
+  "call": "renew",
+  "args": [],
+  "clock": 1800000000000,
+  "credentials": {
+    "token": "REDACTED-0000000000",
+    "client": "REDACTED-2222222222",
+    "refresh": "REDACTED-0000000000"
+  },
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.x.com/2/oauth2/token",
+        "body": "grant_type=refresh_token&client_id=REDACTED-2222222222&refresh_token=REDACTED-0000000000"
+      },
+      "response": {
+        "status": 400,
+        "headers": {},
+        "body": "{}"
+      }
+    }
+  ],
+  "error": {
+    "kind": "loginRequired",
+    "message": "X 续期授权已失效，请重新授权"
+  }
+}

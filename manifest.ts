@@ -5,7 +5,7 @@ export default {
   sourceId: "x-video",
   name: "X 视频",
   author: "Community",
-  version: "0.2.0",
+  version: "0.3.0",
   interfaceLevel: 3,
   readsCredentials: true,
   hosts: ["api.x.com", "api.fxtwitter.com", "video.twimg.com", "pbs.twimg.com"],

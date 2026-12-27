@@ -1,7 +1,7 @@
 {
-  "version": "0.2.0",
-  "url": "local.x.video-0.2.0.zip",
-  "sha256": "f8ff16cdf3823af17f7c17ddc306e05f91695e29927f0fb553602d004f5c6c84",
+  "version": "0.3.0",
+  "url": "local.x.video-0.3.0.zip",
+  "sha256": "436a3fb407752b92cfe920ffb7dceb3c8db1f72f75a1fad4a5c27ea097c302fd",
   "interfaceLevel": 3,
   "minimumContractRevision": 3
 }

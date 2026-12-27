@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "krill-plugin check",
+    "login": "node oauth.mjs",
+    "check": "krill-plugin check && node --test tests/*.test.mjs",
     "dev": "krill-plugin dev",
     "bundle": "krill-plugin bundle",
     "trial": "krill-plugin trial"
