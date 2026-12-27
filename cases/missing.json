@@ -1,0 +1,24 @@
+{
+  "slot": "browse",
+  "call": "search",
+  "args": [
+    "1585341984679469056"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.fxtwitter.com/i/status/1585341984679469056"
+      },
+      "response": {
+        "status": 404,
+        "headers": {},
+        "body": "{\"tweet\": {\"id\": \"1585341984679469056\", \"media\": {\"videos\": [{\"url\": \"https://video.twimg.com/vid/640x360/a.mp4\", \"duration\": 9, \"formats\": [{\"url\": \"https://video.twimg.com/vid/640x360/a.mp4\"}, {\"url\": \"https://bad.example/a.mp4\"}]}]}}}"
+      }
+    }
+  ],
+  "error": {
+    "kind": "ended",
+    "message": "未找到公开帖子"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "slot": "login",
+  "call": "account",
+  "args": [],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.x.com/2/users/me"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": "{\"data\": {\"id\": \"99\", \"username\": \"test\"}}"
+      }
+    }
+  ],
+  "credentials": {
+    "token": "REDACTED-0000000000"
+  },
+  "output": {
+    "name": "@test"
+  }
+}

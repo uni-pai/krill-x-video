@@ -1,0 +1,42 @@
+{
+  "slot": "browse",
+  "call": "list",
+  "args": [
+    "topics",
+    {
+      "topic": "AI ML"
+    },
+    "p2"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.x.com/2/tweets/search/recent?query=(AI%20OR%20ML)%20has%3Avideos%20-is%3Aretweet&sort_order=relevancy&max_results=25&expansions=attachments.media_keys,author_id&media.fields=variants,duration_ms,preview_image_url&user.fields=username&pagination_token=REDACTED"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": "{\"data\": [{\"id\": \"123\", \"text\": \"test\", \"author_id\": \"99\", \"attachments\": {\"media_keys\": [\"7_456\"]}}], \"includes\": {\"users\": [{\"id\": \"99\", \"username\": \"test\"}], \"media\": [{\"media_key\": \"7_456\", \"duration_ms\": 5000, \"variants\": [{\"url\": \"https://video.twimg.com/vid/640x360/a.mp4\"}]}]}, \"meta\": {\"next_token\": \"abc\"}}"
+      }
+    }
+  ],
+  "credentials": {
+    "token": "REDACTED-0000000000"
+  },
+  "output": {
+    "entries": [
+      {
+        "type": "item",
+        "item": {
+          "kind": "onDemand",
+          "media": "video",
+          "id": "x:123:7_456",
+          "duration": 5,
+          "title": "@test · test"
+        }
+      }
+    ],
+    "next": "abc"
+  }
+}

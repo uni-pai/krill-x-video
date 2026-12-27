@@ -1,0 +1,11 @@
+{
+  "slot": "browse",
+  "call": "search",
+  "args": [
+    "https://evil.com/u/status/1585341984679469056"
+  ],
+  "exchanges": [],
+  "output": {
+    "entries": []
+  }
+}

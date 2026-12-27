@@ -1,0 +1,25 @@
+{
+  "slot": "login",
+  "call": "account",
+  "args": [],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.x.com/2/users/me"
+      },
+      "response": {
+        "status": 401,
+        "headers": {},
+        "body": "{}"
+      }
+    }
+  ],
+  "credentials": {
+    "token": "REDACTED-0000000000"
+  },
+  "error": {
+    "kind": "loginRequired",
+    "message": "X 授权无效或已过期，请重新登录"
+  }
+}

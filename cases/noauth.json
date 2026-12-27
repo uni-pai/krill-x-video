@@ -1,0 +1,13 @@
+{
+  "slot": "browse",
+  "call": "list",
+  "args": [
+    "following",
+    {}
+  ],
+  "exchanges": [],
+  "error": {
+    "kind": "loginRequired",
+    "message": "请填写 X 用户访问令牌"
+  }
+}

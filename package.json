@@ -1,0 +1,15 @@
+{
+  "name": "x-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "krill-plugin check",
+    "dev": "krill-plugin dev",
+    "bundle": "krill-plugin bundle",
+    "trial": "krill-plugin trial"
+  },
+  "devDependencies": {
+    "krill-plugin": "0.39.0",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "slot": "browse",
+  "call": "search",
+  "args": [
+    "  "
+  ],
+  "exchanges": [],
+  "output": {
+    "entries": []
+  }
+}

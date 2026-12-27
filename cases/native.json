@@ -1,0 +1,38 @@
+{
+  "slot": "play",
+  "call": "start",
+  "args": [
+    "x:123:7_456"
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.x.com/2/tweets?ids=123&expansions=attachments.media_keys,author_id&media.fields=variants,duration_ms,preview_image_url&user.fields=username"
+      },
+      "response": {
+        "status": 200,
+        "headers": {},
+        "body": "{\"data\": [{\"id\": \"123\", \"text\": \"test\", \"author_id\": \"99\", \"attachments\": {\"media_keys\": [\"7_456\"]}}], \"includes\": {\"users\": [{\"id\": \"99\", \"username\": \"test\"}], \"media\": [{\"media_key\": \"7_456\", \"duration_ms\": 5000, \"variants\": [{\"url\": \"https://video.twimg.com/vid/640x360/a.mp4\"}]}]}, \"meta\": {\"next_token\": \"abc\"}}"
+      }
+    }
+  ],
+  "credentials": {
+    "token": "REDACTED-0000000000"
+  },
+  "output": {
+    "timing": "onDemand",
+    "duration": 5,
+    "lines": [
+      {
+        "name": "X",
+        "streams": [
+          {
+            "url": "https://video.twimg.com/vid/640x360/a.mp4",
+            "quality": "640×360"
+          }
+        ]
+      }
+    ]
+  }
+}
